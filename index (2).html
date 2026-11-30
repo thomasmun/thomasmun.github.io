@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Mun Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's personal site, confident and energetic, built to be skimmed by a recruiter in 30 seconds
+   IDEA a creator's phone feed: work shown as vertical 9:16 screens, the way it actually lives
+   PICTURE three tilted phone screens, each a drawn artwork for one body of work (cinematic short, AI music, web app)
+   COLOUR pure white ground, cobalt #7a5a43 dominant field, coral #ff5a3c accent; night #17120e
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: cobalt hero band, name and stats left, phone stack right; phone: name, phones, stats stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe4,#17120e);--ink:light-dark(#2a1f17,#f3ece1);--soft:light-dark(#6b5a4c,#b8a796);--line:light-dark(#e0d2bd,#3a2e24);--panel:light-dark(#efe5d6,#211a14);--blue:#7a5a43;--blue2:#5e4432;--coral:#ff5a3c;--onblue:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:var(--onblue);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+nav .logo{font:800 18px Archivo,sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;opacity:.9;padding:6px 0}
+nav a.l:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--blue);color:var(--onblue);padding-top:clamp(20px,3vw,40px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end}
+.intro{padding-bottom:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(48px,8vw,96px);font-weight:800}
+.role{font-size:clamp(18px,2vw,21px);margin:18px 0 0;max-width:30em;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.3)}
+.stats b{display:block;font:800 clamp(28px,3.6vw,42px)/1 Archivo,sans-serif;white-space:nowrap}
+.stats span{font-size:14px;opacity:.85}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.avatar{display:block;width:clamp(96px,11vw,132px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(0,0,0,.25);margin-bottom:20px}
+.btn.li{background:#fff;color:var(--blue2)}
+.btn.solid{background:var(--coral);color:#fff}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.phones{position:relative;height:clamp(380px,44vw,520px)}
+.phone{position:absolute;bottom:-40px;width:clamp(150px,17vw,220px);aspect-ratio:9/19;border-radius:28px;background:#0b0b12;padding:8px;box-shadow:0 18px 40px rgba(0,0,20,.35)}
+.phone svg{display:block;width:100%;height:100%;border-radius:21px}
+.p1{left:2%;transform:rotate(-8deg);bottom:-60px}
+.p2{left:34%;z-index:2;bottom:-10px}
+.p3{left:66%;transform:rotate(7deg);bottom:-70px}
+.tag{position:absolute;left:14px;right:14px;bottom:24px;color:#fff;font:600 13px/1.3 Inter,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tag b{display:block;font:800 17px Archivo,sans-serif}
+@media(prefers-reduced-motion:no-preference){.p2{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+.sec-head p{margin:0;color:var(--soft);max-width:34em}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:16/10;display:block}
+.card .art svg,.card .art img{width:100%;height:100%;display:block;object-fit:cover}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px;font-weight:700}
+.kind{font-size:14px;color:var(--soft);font-weight:500}
+.card p{margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;font-size:15px}
+.nums span{white-space:nowrap}
+.nums em{font-style:normal;color:var(--coral)}
+.card .go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--blue);text-decoration:none}
+:root[data-theme=dark] .card .go{color:#d9b896}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .go{color:#d9b896}}
+.card .go:hover{text-decoration:underline}
+.exp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h3{font-size:20px;font-weight:700}
+.job .when{color:var(--soft);font-size:14px;white-space:nowrap;text-align:right}
+.job .what{grid-column:1/-1;font-size:15px;color:var(--soft);font-weight:500}
+.job p{grid-column:1/-1;margin:6px 0 0}
+.side{display:flex;flex-direction:column;gap:20px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.box p{margin:0}
+.box .edu{font-weight:600}
+.about{background:var(--panel)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.about h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+.about p{margin:0 0 14px;font-size:17px;max-width:62ch}
+footer{background:var(--blue);color:var(--onblue)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{font-size:clamp(36px,5vw,60px);font-weight:800}
+footer p{margin:14px 0 0;opacity:.9;max-width:34em}
+.contact{display:flex;flex-direction:column;gap:12px}
+.contact a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid rgba(255,255,255,.45);border-radius:14px;text-decoration:none;font-weight:600}
+.contact a span{opacity:.8;font-weight:500;overflow-wrap:anywhere;text-align:right}
+.contact a:hover{background:rgba(255,255,255,.1)}
+.fine{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);font-size:14px;opacity:.85}
+@media(max-width:900px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.exp,.about .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.intro{padding-bottom:0}.phones{height:330px;max-width:440px;width:100%;margin:0 auto}.phone{width:clamp(120px,34vw,160px)}.p1{left:0}.p2{left:calc(50% - clamp(60px,17vw,80px))}.p3{left:auto;right:0}}
+@media(max-width:600px){.work{grid-template-columns:minmax(0,1fr)}nav a.l{font-size:14px}.stats span{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#contact">Contact</a>
+  <a class="l" href="https://www.linkedin.com/in/thomas-mun-357548299" target="_blank" rel="noopener">LinkedIn ↗</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="intro">
+    <img class="avatar" src="me.png" alt="Photo of Thomas Mun" width="132" height="132">
+    <h1>Thomas Mun</h1>
+    <p class="role">Content creator and Interactive Design student at JMU. I make short-form video, AI-assisted music and web projects, and I grow audiences for them.</p>
+    <div class="stats">
+      <div><b>5.5M+</b><span>TikTok views</span></div>
+      <div><b>17.6K</b><span>TikTok followers</span></div>
+      <div><b>135K+</b><span>YouTube views on Breezy Mun</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="#work">See my work</a>
+      <a class="btn li" href="https://www.linkedin.com/in/thomas-mun-357548299" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone p1">
+      <svg viewBox="0 0 90 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1240"/><stop offset=".65" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs><rect width="90" height="190" fill="url(#sky)"/><circle cx="62" cy="92" r="16" fill="#ffd27a" opacity=".9"/><path d="M0 120 L14 120 L14 96 L20 96 L20 90 L26 90 L26 96 L32 96 L32 120 L58 120 L58 92 L64 92 L64 86 L70 86 L70 92 L76 92 L76 120 L90 120 L90 190 L0 190Z" fill="#120c24"/><path d="M36 190 L36 140 Q45 126 54 140 L54 190Z" fill="#2a1a3a"/><path d="M44 190 L44 150 L47 150 L47 190Z" fill="#ff5a3c"/><g fill="#120c24"><path d="M43 150 l2 -14 l2 14z"/><circle cx="45" cy="134" r="3"/></g></svg>
+      <div class="tag"><b>5.5M views</b>Cinematic shorts</div>
+    </div>
+    <div class="phone p2">
+      <svg viewBox="0 0 90 190" preserveAspectRatio="xMidYMid slice"><rect width="90" height="190" fill="#ff5a3c"/><circle cx="45" cy="66" r="30" fill="#0d0e1a"/><circle cx="45" cy="66" r="22" fill="none" stroke="#ff5a3c" stroke-width=".8" opacity=".6"/><circle cx="45" cy="66" r="15" fill="none" stroke="#ff5a3c" stroke-width=".8" opacity=".6"/><circle cx="45" cy="66" r="6" fill="#fff"/><g id="bars" fill="#0d0e1a"></g></svg>
+      <div class="tag"><b>Breezy Mun</b>AI-assisted music</div>
+    </div>
+    <div class="phone p3">
+      <svg viewBox="0 0 90 190" preserveAspectRatio="xMidYMid slice"><rect width="90" height="190" fill="#f6efe4"/><rect x="0" y="0" width="90" height="30" fill="#7a5a43"/><rect x="8" y="12" width="40" height="6" rx="3" fill="#fff"/><g fill="#fff" stroke="#d6d8e6"><rect x="8" y="40" width="74" height="30" rx="6"/><rect x="8" y="76" width="74" height="30" rx="6"/><rect x="8" y="112" width="74" height="30" rx="6"/></g><g fill="#7a5a43"><rect x="14" y="46" width="34" height="4" rx="2"/><rect x="14" y="82" width="28" height="4" rx="2"/><rect x="14" y="118" width="38" height="4" rx="2"/></g><g fill="#c9cbdb"><rect x="14" y="54" width="52" height="3" rx="1.5"/><rect x="14" y="90" width="46" height="3" rx="1.5"/><rect x="14" y="126" width="50" height="3" rx="1.5"/></g><g fill="#ff5a3c"><circle cx="72" cy="55" r="5"/><circle cx="72" cy="91" r="5"/><circle cx="72" cy="127" r="5"/></g></svg>
+      <div class="tag" style="color:#0d0e1a;text-shadow:none"><b>Matchwork</b>Web app in progress</div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-head">
+    <h2>Selected work</h2>
+    <p>Short-form video, AI music and interactive projects, each with the results it got.</p>
+  </div>
+  <div class="work">
+    <article class="card">
+      <div class="art"><img src="tiktok.jpg" alt="munster.realm TikTok profile: 17.6K followers, 805.4K likes" style="object-position:top"></div>
+      <div class="body">
+        <span class="kind">TikTok creator · 2026 to now</span>
+        <h3>@munster.realm</h3>
+        <p>Cinematic short-form stories. I write the scripts and plan the shots, then promote with TikTok Promote and organic iteration while watching engagement.</p>
+        <div class="nums"><span><em>5.5M+</em> views</span><span><em>805K</em> likes</span><span><em>17.6K</em> followers</span></div>
+        <a class="go" href="https://www.tiktok.com/@munster.realm">Watch on TikTok →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><img src="youtube.jpg" alt="Breezy Mun YouTube channel banner and profile" style="object-position:top"></div>
+      <div class="body">
+        <span class="kind">Digital music brand · 2026 to now</span>
+        <h3>Breezy Mun</h3>
+        <p>An AI-assisted music brand on YouTube. I handle the concept, the prompt iteration, the visuals and the channel growth.</p>
+        <div class="nums"><span><em>1.98K</em> subscribers</span><span><em>135K+</em> views</span></div>
+        <a class="go" href="https://www.youtube.com/@BreezyMun">Watch on YouTube →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><img src="suno.jpg" alt="Cover art for Dance in the Rain by Breezy Mun on Suno"></div>
+      <div class="body">
+        <span class="kind">Contest winner · 2026</span>
+        <h3>Suno AI Summer Vol. 2</h3>
+        <p>Won the contest with an AI-assisted music entry, shaped through rounds of prompt iteration and my own creative direction.</p>
+        <a class="go" href="https://suno.com/@breezymun">Listen on Suno →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#7a5a43"/><rect x="30" y="16" width="100" height="74" rx="8" fill="#f6efe4"/><rect x="30" y="16" width="100" height="14" rx="8" fill="#ffffff"/><g fill="#7a5a43"><rect x="40" y="40" width="40" height="5" rx="2.5"/><rect x="40" y="58" width="32" height="5" rx="2.5"/><rect x="40" y="76" width="44" height="5" rx="2.5"/></g><g fill="#ff5a3c"><rect x="96" y="38" width="24" height="9" rx="4.5"/><rect x="96" y="56" width="18" height="9" rx="4.5"/><rect x="96" y="74" width="22" height="9" rx="4.5"/></g></svg></div>
+      <div class="body">
+        <span class="kind">Personal project · in development</span>
+        <h3>Matchwork</h3>
+        <p>An internship-matching web app I'm building with ChatGPT Codex. It reads a resume, matches it to internships and points out skill gaps.</p>
+        <a class="go" href="#contact">Ask me for a demo →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#f6efe4"/><g id="grid"></g></svg></div>
+      <div class="body">
+        <span class="kind">AI tool affiliate · 2026 to now</span>
+        <h3>Higgsfield AI</h3>
+        <p>I make AI video-generation content and share affiliate links on TikTok and my other channels to introduce new audiences to generative AI tools.</p>
+        <a class="go" href="https://higgsfield.ai/@munster_realm">See my Higgsfield profile →</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="art"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#0d5f3a"/><g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".8"><rect x="12" y="12" width="136" height="76"/><line x1="80" y1="12" x2="80" y2="88"/><circle cx="80" cy="50" r="14"/></g><rect x="100" y="20" width="44" height="18" rx="4" fill="#ff5a3c"/><circle cx="110" cy="29" r="3" fill="#fff"/><rect x="116" y="26" width="22" height="6" rx="3" fill="#fff"/></svg></div>
+      <div class="body">
+        <span class="kind">JMU Athletics (ESPN+) · Jan 2026 to now</span>
+        <h3>Live broadcast crew</h3>
+        <p>Production operations for 7+ live sports broadcasts, working with the crew to keep coverage running on deadline.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Experience</h2></div>
+  <div class="exp">
+    <div>
+      <div class="job"><h3>Handshake</h3><span class="when">Feb 2026 to now</span><span class="what">AI Trainer (contract) · Remote</span><p>Reviewed 30 AI-generated images and videos across 6 projects. I flagged quality, accuracy and consistency issues and wrote structured feedback against each task's requirements.</p></div>
+      <div class="job"><h3>Centennial Scholars Program, JMU</h3><span class="when">Aug–Nov 2026</span><span class="what">Undergraduate Assistant Mentor · Harrisonburg, VA</span><p>Mentored 10 scholars by answering questions, sharing campus resources and helping them get involved in the university community.</p></div>
+      <div class="job"><h3>NEXT GEN TEAM</h3><span class="when">Aug–Oct 2026</span><span class="what">AWS Student Builder Campus Leader · Harrisonburg, VA</span><p>Promoted AWS Builder Center resources and cloud-learning opportunities through student outreach. I also coordinated engagement and documented program deliverables.</p></div>
+      <div class="job"><h3>Samsung US</h3><span class="when">2026</span><span class="what">Affiliate opportunity invitee · TikTok Shop</span><p>Got an invitation from Samsung US's verified TikTok account to join a TikTok Shop affiliate program promoting Samsung products.</p></div>
+    </div>
+    <div class="side">
+      <div class="box"><h3>Education</h3><p class="edu">James Madison University</p><p>BA in Interactive Design, expected May 2028. Concentration change in progress.</p></div>
+      <div class="box"><h3>Tools</h3><div class="chips"><span>Canva</span><span>Photoshop</span><span>CapCut</span><span>Adobe Firefly</span><span>ChatGPT / Codex</span><span>HTML</span><span>JavaScript</span></div></div>
+      <div class="box"><h3>Certifications</h3><p>Microsoft Certified: Azure AI Fundamentals (AI-900), June 2026</p><p style="margin-top:10px">Higgsfield AI: AI Creation: First Steps</p></div>
+      <div class="box"><h3>Languages</h3><div class="chips"><span>English</span><span>Korean</span><span>Spanish</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div>
+    <p>I'm a junior at James Madison University, where I'm earning a BA in Interactive Design, and I'm from Fairfax, Virginia. I started making short-form videos to tell stories and found I love the whole loop: writing the hook, cutting the edit, watching the numbers and changing the next post based on what I learn.</p>
+    <p>Most of my work sits where content creation meets AI. I use generative tools for video, images and music, and I've trained and evaluated AI models too. I'm looking for a summer 2027 internship in Northern Virginia in social media, content or design.</p>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's make something.</h2>
+    <p>Available for summer 2027 internships around Tysons, Vienna, Fairfax, Reston and Alexandria.</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:tommun76@gmail.com">Email <span>tommun76@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/thomas-mun-357548299">LinkedIn <span>thomas-mun-357548299</span></a>
+    <a href="https://www.tiktok.com/@munster.realm">TikTok <span>@munster.realm</span></a>
+    <a href="https://www.youtube.com/@BreezyMun">YouTube <span>@BreezyMun</span></a>
+    <a href="https://suno.com/@breezymun">Suno <span>@breezymun</span></a>
+    <a href="https://higgsfield.ai/@munster_realm">Higgsfield <span>@munster_realm</span></a>
+  </div>
+</div>
+<div class="wrap fine">© 2026 Thomas Mun · Fairfax, VA</div>
+</footer>
+
+<script>
+{
+  let s=7;
+  const r=()=>(s=s*16807%2147483647)/2147483647;
+  const ns='http://www.w3.org/2000/svg';
+  const bars=document.getElementById('bars');
+  if(bars){let h='';for(let i=0;i<14;i++){const v=10+r()*48;h+=`<rect x="${6+i*5.6}" y="${150-v/2}" width="3.4" height="${v}" rx="1.7"/>`}bars.innerHTML=h}
+  const wave=document.getElementById('wave');
+  if(wave){let h='';for(let i=0;i<30;i++){const v=8+Math.abs(Math.sin(i*.55))*50+r()*16;h+=`<rect x="${6+i*5}" y="${50-v/2}" width="3" height="${v}" rx="1.5"/>`}wave.innerHTML=h}
+  const grid=document.getElementById('grid');
+  if(grid){const c=['#7a5a43','#ff5a3c','#0d0e1a','#ffd27a'];let h='';for(let y=0;y<4;y++)for(let x=0;x<7;x++){const k=c[Math.floor(r()*4)];h+=`<rect x="${10+x*20.5}" y="${10+y*21}" width="17" height="17" rx="4" fill="${k}" opacity="${.55+r()*.45}"/>`}grid.innerHTML=h}
+}
+</script>
+</body>
+</html>
