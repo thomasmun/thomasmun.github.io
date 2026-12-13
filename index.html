@@ -512,7 +512,8 @@ footer .lead{margin:18px 0 0;opacity:.75;max-width:30em}
     const k = rIdx++ % 8 * 4;
     ripples[k] = x * SC; ripples[k + 1] = (innerHeight - y) * SC; ripples[k + 2] = now(); ripples[k + 3] = s;
   };
-  if (gl) {
+  let mo = false;
+  const setupGL = () => {
     const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
     const fs = `precision highp float;
 uniform vec2 R;uniform float T;uniform vec4 W[8];uniform float D;
@@ -533,11 +534,11 @@ float L=c1*.7+c2*.45;
 float wv=sin(uv.x*2.6+T*.35+sin(uv.y*1.8+T*.27)*1.4)*.5+.5;
 vec3 col;
 if(D<.5){vec3 sand=vec3(.953,.925,.882);vec3 deep=vec3(.86,.89,.86);
-col=mix(sand,deep,wv*.45+off.y*2.);col*=.95;col+=vec3(1.,.95,.85)*L*.3;col-=vec3(.03,.045,.05)*(1.-wv)*.6;col+=vec3(.58,.33,.16)*ring*.06;}
+col=mix(sand,deep,clamp(wv*.45+off.y*2.,0.,1.));col*=.95;col=mix(col,vec3(1.,.975,.93),(1.-exp(-L*1.4))*.55);col-=vec3(.03,.045,.05)*(1.-wv)*.6;col+=vec3(.58,.33,.16)*ring*.06;}
 else{vec3 base=vec3(.07,.05,.035);vec3 deep=vec3(.035,.075,.08);
-col=mix(base,deep,wv*.6);col+=vec3(.88,.62,.38)*L*.28;col+=vec3(.88,.62,.38)*ring*.06;}
+col=mix(base,deep,wv*.6);col+=vec3(.88,.62,.38)*min(L,1.5)*.28;col+=vec3(.88,.62,.38)*ring*.06;}
 vec2 q=f/R-.5;col*=1.-dot(q,q)*.35;
-gl_FragColor=vec4(col,1.);}`;
+gl_FragColor=vec4(clamp(col,0.,1.),1.);}`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
@@ -548,14 +549,21 @@ gl_FragColor=vec4(col,1.);}`;
       const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T"), uW = gl.getUniformLocation(pr, "W"), uD = gl.getUniformLocation(pr, "D");
       const size = () => { cv.width = Math.max(1, Math.round(innerWidth * SC)); cv.height = Math.max(1, Math.round(innerHeight * SC)); gl.viewport(0, 0, cv.width, cv.height); };
-      size(); addEventListener("resize", () => { size(); if (RM) drawWater(); });
+      size(); if (!mo) addEventListener("resize", () => { size(); drawWater(); });
       drawWater = () => {
         gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, RM ? 12 : now());
         gl.uniform4fv(uW, ripples); gl.uniform1f(uD, isDark() ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      new MutationObserver(() => drawWater()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      if (!mo) { mo = true; new MutationObserver(() => drawWater()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); }
+      cv.style.background = "";
     } else cv.style.background = "var(--bg)";
+  };
+  if (gl) {
+    setupGL();
+    /* GPU resets, sleep or memory pressure can drop the WebGL context: show the plain sand colour, then rebuild when it comes back */
+    cv.addEventListener("webglcontextlost", e => { e.preventDefault(); drawWater = () => {}; cv.style.visibility = "hidden"; });
+    cv.addEventListener("webglcontextrestored", () => { if (!gl.isContextLost()) { setupGL(); cv.style.visibility = ""; drawWater(); } });
   } else cv.style.background = "var(--bg)";
 
   if (!RM) {
