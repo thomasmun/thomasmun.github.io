@@ -67,7 +67,7 @@ nav .open{display:none}.logo{width:100%;padding-top:12px}nav .wrap{gap:0 20px}}
   <a class="l" href="#projects">Projects</a>
   <a class="l" href="#experience">Experience</a>
   <a class="l" href="#contact">Contact</a>
-  <a class="l res" href="#deck:res" data-open="deck:res">Resume</a>
+  <a class="l res" href="#deck:ats" data-open="deck:ats">Resume</a>
   <span class="open"><i></i>Open for summer 2027</span>
 </div></nav>
 
@@ -285,7 +285,7 @@ footer .lead{margin:18px 0 0;opacity:.75;max-width:30em}
       <div class="row"><a class="big" href="mailto:tommun76@gmail.com">tommun76@gmail.com</a><button class="copy" data-copy="tommun76@gmail.com">Copy</button></div>
       <div class="row"><a class="big" href="tel:+17039810088">(703) 981-0088</a><button class="copy" data-copy="703-981-0088">Copy</button></div>
     </div>
-    <div class="resrow rv"><a class="resbtn" href="#deck:res" data-open="deck:res">View resume <span>→</span></a><a class="resbtn alt" href="#deck:ats" data-open="deck:ats">Plain text version (ATS) <span>→</span></a></div>
+    <div class="resrow rv"><a class="resbtn" href="#deck:ats" data-open="deck:ats">View resume <span>→</span></a><a class="resbtn alt" href="#deck:res" data-open="deck:res">Creative resume <span>→</span></a></div>
   </div>
   <div class="cl rv" id="cl"></div>
 </div>
@@ -702,8 +702,8 @@ gl_FragColor=vec4(col,1.);}`;
 
   /* ---------- ad player + case study viewer ---------- */
   const decks = { hv: { title: "HydraVolt case study", n: 22, src: i => `img/hv-deck/p-${pad(i)}.jpg`, pdf: "hydravolt-case-study.pdf" },
-    res: { title: "Thomas Mun · Resume", n: 1, src: () => "img/resume.jpg", pdf: "Thomas_Mun_Resume.pdf", tall: true },
-    ats: { title: "Thomas Mun · Resume (plain ATS version)", n: 1, src: () => "img/resume-ats.jpg", pdf: "Thomas_Mun_Resume_ATS.pdf", tall: true } };
+    res: { title: "Thomas Mun · Creative resume", n: 1, src: () => "img/resume.jpg", pdf: "Thomas_Mun_Resume.pdf", tall: true },
+    ats: { title: "Thomas Mun · Resume", n: 1, src: () => "img/resume-ats.jpg", pdf: "Thomas_Mun_Resume_ATS.pdf", tall: true } };
   const vm = $("vm"), vbox = $("vbox");
   let deck = null, page = 1, vmLast = null;
   const canDownload = /github\.io$|^localhost$|^127\./.test(location.hostname);
